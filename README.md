@@ -1,25 +1,26 @@
-# Hello, I'm Imane Wakrim! 👋 
+# Imane Wakrim
 
-I'm a **software engineer** with a passion for **web development**, **cloud technologies**, and **UX/UI design**. I love building solutions that blend creativity and functionality, and I'm constantly expanding my skill set to tackle new challenges.
+Software engineer focused on AI engineering. I build practical AI systems around llms, fine-tuning, and reliable data workflows, backed by a strong foundation in web and mobile development.
 
----
+## Focus
 
-### 🔧 Technologies & Tools:
+- Local LLM applications and agents
+- Fine-tuning with LoRA and QLoRA
+- Data curation, evaluation, and reproducible training workflows
+- Simple, local, privacy-first developer tools
 
-- **Frontend**: React, JavaScript, HTML5, CSS3, React Native
-- **Backend**: Node.js, Express.js, REST APIs
-- **Database**: Google Sheets API, SQL
-- **Cloud**: Firebase
-- **Design**: Figma, UX/UI
-- **Other**: Git, GitHub
+## Technologies and Tools
 
----
+- AI and ML: Python, Ollama, Qwen3, Unsloth, QLoRA/LoRA, Hugging Face, Google Colab
+- Languages and Backend: C, Python, JavaScript, Node.js, Express.js, REST APIs
+- Data: SQL, dataset preparation
+- Cloud and Tooling: Firebase, Git, GitHub
+- Frontend: React, HTML5, CSS3, React Native, Flutter
+- Design: Figma, UX/UI
 
-### 📫 Connect with Me:
+## Connect
 
 - [LinkedIn](https://www.linkedin.com/in/imane-wakrim-8b79a6247/)
 - [Instagram](https://www.instagram.com/imanewkm/)
 
----
-
-⭐️ **Let's collaborate on exciting projects or just talk tech!**
+Always open to collaborations :)
