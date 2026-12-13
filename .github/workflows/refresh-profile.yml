@@ -43,7 +43,7 @@ jobs:
       - name: Save refreshed profile
         shell: bash
         run: |
-          git add assets/*.svg README.md
+          git add assets README.md
           if git diff --cached --quiet; then
             echo "Profile unchanged"
             exit 0
