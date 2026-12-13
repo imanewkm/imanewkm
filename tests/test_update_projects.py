@@ -37,6 +37,14 @@ class RecentProjectsTests(unittest.TestCase):
         ET.fromstring(card)
         self.assertNotIn('y="160"', card)
 
+    def test_cards_carry_intrinsic_size_and_a_fixed_display_width(self):
+        root = ET.fromstring(projects.card_svg(repo("plain"), 1))
+        self.assertEqual((root.get("width"), root.get("height")), ("286", "204"))
+        rendered = projects.render_projects([repo("plain")])
+        self.assertIn(f'width="{projects.DISPLAY_WIDTH}"', rendered)
+        self.assertNotIn("%", rendered)
+        self.assertLess(projects.DISPLAY_WIDTH * 3, 846)
+
     def test_long_text_stays_inside_the_card(self):
         card = projects.card_svg(repo("a" * 40, description="word " * 60, language="VeryLongLanguageName"), 3)
         ET.fromstring(card)

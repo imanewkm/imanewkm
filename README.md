@@ -18,7 +18,7 @@
 
 <!-- RECENT-PROJECTS:START -->
 
-<p align="center"><a href="https://github.com/imanewkm/TBR-BookSearch"><img src="assets/projects/tbr-booksearch.svg" width="32%" alt="TBR-BookSearch: Book Search App using React JS and the Open Library Search API JavaScript"></a> <a href="https://github.com/imanewkm/RED_BookReviews"><img src="assets/projects/red-bookreviews.svg" width="32%" alt="RED_BookReviews: A full stack book review website JavaScript"></a> <a href="https://github.com/imanewkm/Consultation_landing_page"><img src="assets/projects/consultation-landing-page.svg" width="32%" alt="Consultation_landing_page: HTML"></a></p>
+<p align="center"><a href="https://github.com/imanewkm/TBR-BookSearch"><img src="assets/projects/tbr-booksearch.svg" width="265" alt="TBR-BookSearch: Book Search App using React JS and the Open Library Search API JavaScript"></a> <a href="https://github.com/imanewkm/RED_BookReviews"><img src="assets/projects/red-bookreviews.svg" width="265" alt="RED_BookReviews: A full stack book review website JavaScript"></a> <a href="https://github.com/imanewkm/Consultation_landing_page"><img src="assets/projects/consultation-landing-page.svg" width="265" alt="Consultation_landing_page: HTML"></a></p>
 
 <!-- RECENT-PROJECTS:END -->
 

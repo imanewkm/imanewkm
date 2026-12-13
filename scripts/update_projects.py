@@ -20,6 +20,8 @@ END = "<!-- RECENT-PROJECTS:END -->"
 CARD_DIR = "assets/projects"
 CARD_WIDTH = 286
 CARD_HEIGHT = 204
+# Rendered width; three fit the 846px profile column, one per row below it.
+DISPLAY_WIDTH = 265
 BLUE = "#70b7ff"
 LINE = "#497fb5"
 TITLE_LINES = 2
@@ -125,8 +127,8 @@ def card_svg(repo, index):
         content += pixel_text(language, 24, 181, language_size, BLUE)
     title = escape(name)
     summary = " ".join(part for part in (description, language) if part)
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {CARD_WIDTH} {CARD_HEIGHT}" '
-            'role="img" aria-labelledby="title desc">'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{CARD_WIDTH}" height="{CARD_HEIGHT}" '
+            f'viewBox="0 0 {CARD_WIDTH} {CARD_HEIGHT}" role="img" aria-labelledby="title desc">'
             f'<title id="title">{title}</title><desc id="desc">{escape(summary)}</desc>'
             f'{content}</svg>\n')
 
@@ -164,7 +166,7 @@ def render_projects(projects):
         summary = " ".join(part for part in (repo.get("description") or "", repo.get("language") or "") if part)
         alt = escape(f"{repo['name']}: {summary}" if summary else repo["name"])
         cards.append(f'<a href="{url}"><img src="{CARD_DIR}/{slug_for(repo["name"])}.svg" '
-                     f'width="32%" alt="{alt}"></a>')
+                     f'width="{DISPLAY_WIDTH}" alt="{alt}"></a>')
     return '<p align="center">' + " ".join(cards) + "</p>" if cards else "<p>No recent public projects to display.</p>"
 
 
