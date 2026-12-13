@@ -1,0 +1,46 @@
+name: Refresh profile analytics
+
+on:
+  schedule:
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+    paths:
+      - '.github/workflows/refresh-profile.yml'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'assets/pixel-glyphs.json'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-analytics
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check generator edge cases
+        run: python -m unittest discover -s tests -v
+      - name: Refresh public analytics
+        run: python scripts/update_profile.py
+      - name: Save refreshed cards
+        shell: bash
+        run: |
+          git add assets/*.svg
+          if git diff --cached --quiet; then
+            echo "Cards unchanged"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore: refresh public profile analytics'
+          git push
