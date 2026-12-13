@@ -34,18 +34,3 @@
 </p>
 
 <img src="assets/footer.svg" width="100%" alt="Thanks for stopping by.">
-
-<details>
-<summary>About these updates</summary>
-
-[Refresh profile](https://github.com/imanewkm/imanewkm/actions/workflows/refresh-profile.yml) regenerates the contribution snake, analytics cards and recent projects daily at **06:23 UTC**, on generator changes, or with **Run workflow**. GitHub may delay scheduled runs and cached images. Published assets show the last successful refresh, not live counters. If a refresh fails, the workflow does not publish partial updates. Check Actions for failures; GitHub may disable scheduled workflows after 60 days of repository inactivity.
-
-Recent projects use GitHub's unauthenticated public repository API, ordered by latest push, excluding private repositories, forks, archived repositories and this profile repository. Pushes can include maintenance and bot activity. Only repository names, public descriptions and languages are shown; no personal contribution is inferred.
-
-The blue animation uses [snk](https://github.com/Platane/snk), pinned to a reviewed version, and the workflow's built-in repository token to read the contribution calendar. It does not request private repository names, descriptions or activity records. GitHub's calendar may include anonymized private contribution counts if you have enabled that on your profile.
-
-Analytics come from [GitHub Readme Stats](https://github.com/anuraghazra/github-readme-stats) using its public hosted API. No private-project token or details are supplied. Counts follow that service's definitions; language percentages describe repository code, not proficiency.
-
-Local refresh: `python scripts/update_profile.py` and `python scripts/update_projects.py` (Python 3.12+, standard library only). Snake generation runs in GitHub Actions. Focused checks: `python -m unittest discover -s tests -v`. Pixel glyph attribution: [PixelFont.LICENSE](assets/PixelFont.LICENSE).
-
-</details>
