@@ -106,24 +106,13 @@ def analytics_assets(stats, languages, updated):
 
 def static_assets():
     assets = {}
-    for name, label in [("toolkit", "01 / TOOLKIT"), ("projects", "02 / PROJECTS"), ("stats", "03 / GITHUB STATS")]:
+    for name, label in [("toolkit", "Toolkit"), ("projects", "Projects"), ("activity", "A little play"), ("stats", "GitHub Stats")]:
         assets[f"heading-{name}.svg"] = svg(890, 44, label, label, pixel_text(label, 0, 30, 21, BLUE))
-    intro = pixel_text("I build AI tools, web apps, and mobile experiences.", 445, 27, 19, anchor="middle")
-    intro += pixel_text("Currently exploring local LLMs & AI agents", 445, 62, 15, BLUE, anchor="middle")
-    assets["intro.svg"] = svg(890, 85, "About Imane", "I build AI tools, web apps, and mobile experiences. Currently exploring local LLMs & AI agents.", intro)
-    projects = [
-        ("sina", "SINA", "Object detection with spoken guidance.", "VISION / MOBILE"),
-        ("simple-shell", "simple_shell", "A command-line shell built in C.", "C / SYSTEMS"),
-    ]
-    for name, title, summary, tag in projects:
-        content = '<path d="M0 .5H890M0 89.5H890" stroke="#304963"/>'
-        content += pixel_text(">", 8, 50, 20, BLUE)
-        content += pixel_text(title, 52, 36, 19)
-        content += pixel_text(summary, 52, 63, 14)
-        content += pixel_text(tag, 882, 48, 11, BLUE, anchor="end")
-        assets[f"project-{name}.svg"] = svg(890, 90, title, f"{summary} {tag}.", content)
-    assets["footer.svg"] = svg(890, 40, "Connect", "Open to useful ideas and collaborations.",
-        pixel_text("Open to useful ideas and collaborations.", 445, 27, 13, MUTED, anchor="middle"))
+    identity = pixel_text("IMANE WAKRIM", 445, 63, 52, anchor="middle")
+    identity += pixel_text("AI ENGINEERING / WEB / MOBILE", 445, 104, 14, BLUE, anchor="middle")
+    assets["identity.svg"] = svg(890, 124, "Imane Wakrim", "Imane Wakrim. AI engineering, web and mobile.", identity)
+    assets["footer.svg"] = svg(890, 40, "Thanks for visiting", "Thanks for stopping by.",
+        pixel_text("Thanks for stopping by >_", 445, 27, 13, MUTED, anchor="middle"))
     for name, label in [("linkedin", "LINKEDIN"), ("instagram", "INSTAGRAM")]:
         if name == "linkedin":
             icon = '<rect x="16" y="13" width="20" height="20" rx="1" fill="#0a86bd"/><text x="18" y="29" fill="white" font-family="Arial,sans-serif" font-size="18" font-weight="bold">in</text>'

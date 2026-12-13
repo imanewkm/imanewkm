@@ -1,4 +1,4 @@
-name: Refresh profile analytics
+name: Refresh profile
 
 on:
   schedule:
@@ -28,19 +28,27 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - name: Generate contribution snake
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            assets/contribution-snake.svg?color_snake=#dbeaff&color_dots=#172940,#344d70,#4e90d0,#70b7ff,#a4cfff
       - name: Check generator edge cases
         run: python -m unittest discover -s tests -v
       - name: Refresh public analytics
         run: python scripts/update_profile.py
-      - name: Save refreshed cards
+      - name: Refresh recent public projects
+        run: python scripts/update_projects.py
+      - name: Save refreshed profile
         shell: bash
         run: |
-          git add assets/*.svg
+          git add assets/*.svg README.md
           if git diff --cached --quiet; then
-            echo "Cards unchanged"
+            echo "Profile unchanged"
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'chore: refresh public profile analytics'
+          git commit -m 'chore: refresh public profile'
           git push
