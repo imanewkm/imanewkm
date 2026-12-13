@@ -17,8 +17,8 @@
 <img src="assets/heading-stats.svg" width="100%" alt="03 / GitHub Stats">
 
 <p align="center">
-  <a href="https://github.com/imanewkm?tab=overview"><img src="assets/github-stats.svg" width="440" alt="GitHub Stats: stars, commits in the last year, pull requests, issues, and repositories contributed to in the last year. Public-profile snapshot; update date appears on the card."></a>
-  <a href="https://github.com/imanewkm?tab=repositories"><img src="assets/top-languages.svg" width="440" alt="Top Languages: public repository code share, not proficiency. Update date appears on the card."></a>
+  <a href="https://github.com/imanewkm?tab=overview"><img src="assets/github-stats.svg" width="400" alt="GitHub Stats: stars, commits in the last year, pull requests, issues, and repositories contributed to in the last year. Public-profile snapshot; update date appears on the card."></a>
+  <a href="https://github.com/imanewkm?tab=repositories"><img src="assets/top-languages.svg" width="400" alt="Top Languages: public repository code share, not proficiency. Update date appears on the card."></a>
 </p>
 
 <p align="center">
