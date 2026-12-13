@@ -16,8 +16,6 @@
 
 <img src="assets/heading-projects.svg" width="100%" alt="Projects">
 
-<sub>Recent public work · refreshed daily</sub>
-
 <!-- RECENT-PROJECTS:START -->
 
 <p><a href="https://github.com/imanewkm/TBR-BookSearch"><strong>TBR-BookSearch</strong></a><br>Book Search App using React JS and the Open Library Search API<br><sub>JavaScript</sub></p>
