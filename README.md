@@ -1,4 +1,4 @@
-![Amber retro terminal with pixel lettering and a small character-art command prompt. Imane Wakrim — AI engineering; AI and data/NLP, web and mobile, systems and tools, human interfaces.](assets/workspace.svg)
+![Amber retro terminal with pixel lettering and a small character-art command prompt. Imane Wakrim — AI engineering; AI and data/NLP, web and mobile, systems and tools, human interfaces.](assets/profile-banner.svg)
 
 # Imane Wakrim
 
