@@ -18,7 +18,7 @@
 
 <!-- RECENT-PROJECTS:START -->
 
-<p align="center"><a href="https://github.com/imanewkm/alx-project-nexus"><img src="assets/projects/alx-project-nexus.svg" width="265" alt="alx-project-nexus: SocialCrafters is a mobile community prototype for artists and workshop instructors with a React Native client and a Django GraphQL API. TypeScript"></a> <a href="https://github.com/imanewkm/Snake-Pygame"><img src="assets/projects/snake-pygame.svg" width="265" alt="Snake-Pygame: A desktop version of Snake built in Python with Pygame. Python"></a> <a href="https://github.com/imanewkm/RED_BookReviews"><img src="assets/projects/red-bookreviews.svg" width="265" alt="RED_BookReviews: Express API for storing and retrieving book reviews with Google Sheets as the data store. JavaScript"></a></p>
+<p align="center"><a href="https://github.com/imanewkm/cloud-devops-lab"><img src="assets/projects/cloud-devops-lab.svg" width="265" alt="cloud-devops-lab: Ten Cloud &amp; DevOps labs on an 8 GB laptop: Proxmox boot recovery, OpenFlow experiments, Windows Server, Docker and Git. Includes scripts and measured results. Python"></a> <a href="https://github.com/imanewkm/alx-project-nexus"><img src="assets/projects/alx-project-nexus.svg" width="265" alt="alx-project-nexus: SocialCrafters is a mobile community prototype for artists and workshop instructors with a React Native client and a Django GraphQL API. TypeScript"></a> <a href="https://github.com/imanewkm/Snake-Pygame"><img src="assets/projects/snake-pygame.svg" width="265" alt="Snake-Pygame: A desktop version of Snake built in Python with Pygame. Python"></a></p>
 
 <!-- RECENT-PROJECTS:END -->
 
