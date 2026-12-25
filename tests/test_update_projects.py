@@ -1,5 +1,3 @@
-import io
-import json
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
@@ -12,17 +10,14 @@ def repo(name, **kwargs):
     return {"name": name, "private": False, "fork": False, "archived": False, **kwargs}
 
 class RecentProjectsTests(unittest.TestCase):
-    def test_only_three_eligible_public_repositories_in_push_order(self):
-        data = [repo("secret", private=True), repo("fork", fork=True), repo("archive", archived=True),
-                repo("imanewkm"), repo("newest"), repo("second"), repo("third"), repo("fourth")]
-        with patch.object(projects.urllib.request, "urlopen", return_value=io.BytesIO(json.dumps(data).encode())):
-            self.assertEqual([r["name"] for r in projects.fetch_projects()], ["newest", "second", "third"])
+    def test_a_card_links_only_when_the_code_is_public(self):
+        self.assertNotIn("<a ", projects.render_projects([repo("private")]))
+        self.assertIn('<a href="https://github.com/imanewkm/open">', projects.render_projects([repo("open", url="https://github.com/imanewkm/open")]))
 
-    def test_pagination_does_not_stop_at_excluded_repositories(self):
-        pages = [io.BytesIO(json.dumps([repo("fork", fork=True)] * 100).encode()),
-                 io.BytesIO(json.dumps([repo("public")]).encode())]
-        with patch.object(projects.urllib.request, "urlopen", side_effect=pages):
-            self.assertEqual([r["name"] for r in projects.fetch_projects()], ["public"])
+    def test_chosen_projects_fit_on_their_cards_without_being_cut(self):
+        limit = projects.CARD_WIDTH - 32
+        for project in projects.PROJECTS:
+            self.assertFalse(projects.wrap(project["description"], 10.5, limit, 2)[-1].endswith("..."), project["name"])
 
     def test_card_is_valid_svg_and_escapes_untrusted_metadata(self):
         card = projects.card_svg(repo('a"b', description='<script>alert("x")</script>', language="C & C++"), 1)
@@ -69,18 +64,19 @@ class RecentProjectsTests(unittest.TestCase):
         self.assertLessEqual(len(rows), 2)
         self.assertTrue(rows[-1].endswith("..."))
 
-    def test_refresh_replaces_only_project_block_and_failure_preserves_readme(self):
+    def test_only_the_project_block_changes_and_failure_preserves_readme(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             target = root / "README.md"
             original = "before\n" + projects.START + "\nold\n" + projects.END + "\nafter"
             target.write_text(original, encoding="utf-8")
-            with patch.object(projects, "ROOT", root), patch.object(projects, "fetch_projects", side_effect=TimeoutError):
-                with self.assertRaises(TimeoutError):
-                    projects.main()
-            self.assertEqual(target.read_text(encoding="utf-8"), original)
+            target.write_text("no markers", encoding="utf-8")
+            with patch.object(projects, "ROOT", root), self.assertRaises(ValueError):
+                projects.main()
+            self.assertEqual(target.read_text(encoding="utf-8"), "no markers")
+            target.write_text(original, encoding="utf-8")
             self.assertFalse((root / projects.CARD_DIR).exists())
-            with patch.object(projects, "ROOT", root), patch.object(projects, "fetch_projects", return_value=[repo("new")]):
+            with patch.object(projects, "ROOT", root), patch.object(projects, "PROJECTS", [repo("new")]):
                 projects.main()
             updated = target.read_text(encoding="utf-8")
             self.assertTrue(updated.startswith("before\n" + projects.START))
@@ -95,7 +91,7 @@ class RecentProjectsTests(unittest.TestCase):
             (root / projects.CARD_DIR).mkdir(parents=True)
             (root / projects.CARD_DIR / "old.svg").write_text("<svg/>", encoding="utf-8")
             (root / "README.md").write_text(projects.START + "\n" + projects.END, encoding="utf-8")
-            with patch.object(projects, "ROOT", root), patch.object(projects, "fetch_projects", return_value=[repo("new")]):
+            with patch.object(projects, "ROOT", root), patch.object(projects, "PROJECTS", [repo("new")]):
                 projects.main()
             self.assertFalse((root / projects.CARD_DIR / "old.svg").exists())
             self.assertTrue((root / projects.CARD_DIR / "new.svg").is_file())

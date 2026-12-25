@@ -1,54 +1,38 @@
-"""Refresh README project cards from unauthenticated public GitHub metadata."""
+"""Draw the README project cards from the list below.
+
+Edit PROJECTS, then run: python scripts/update_projects.py
+Add "url" to a project once its code is public, and its card becomes a link.
+"""
 
 import json
 import os
 import re
-import urllib.request
 import xml.etree.ElementTree as ET
 from html import escape
 from pathlib import Path
-from urllib.parse import quote
 
 try:
-    from .update_profile import GLYPHS, MUTED, TEXT, pixel_text
+    from .update_profile import EDGE, GLYPHS, MUTED, PAPER, TEXT, TITLES, pixel_text
 except ImportError:
-    from update_profile import GLYPHS, MUTED, TEXT, pixel_text
+    from update_profile import EDGE, GLYPHS, MUTED, PAPER, TEXT, TITLES, pixel_text
 
 ROOT = Path(__file__).resolve().parents[1]
-START = "<!-- RECENT-PROJECTS:START -->"
-END = "<!-- RECENT-PROJECTS:END -->"
+START = "<!-- PROJECTS:START -->"
+END = "<!-- PROJECTS:END -->"
 CARD_DIR = "assets/projects"
 CARD_WIDTH = 286
 CARD_HEIGHT = 204
 # Rendered width; three fit the 846px profile column, one per row below it.
 DISPLAY_WIDTH = 265
-BLUE = "#70b7ff"
-LINE = "#497fb5"
 TITLE_LINES = 2
 DESCRIPTION_LINES = 2
 
 
-def fetch_projects():
-    projects = []
-    page = 1
-    while len(projects) < 3:
-        request = urllib.request.Request(
-            f"https://api.github.com/users/imanewkm/repos?type=owner&sort=pushed&direction=desc&per_page=100&page={page}",
-            headers={"User-Agent": "imanewkm-public-profile", "Accept": "application/vnd.github+json"},
-        )
-        with urllib.request.urlopen(request, timeout=30) as response:
-            repositories = json.load(response)
-        if not isinstance(repositories, list):
-            raise ValueError("Expected public repository list")
-        for repo in repositories:
-            if not repo["private"] and not repo["fork"] and not repo["archived"] and repo["name"] != "imanewkm":
-                projects.append(repo)
-                if len(projects) == 3:
-                    break
-        if len(repositories) < 100:
-            break
-        page += 1
-    return projects
+PROJECTS = [
+    {"name": "Khutwa", "description": "A phone that says what is ahead, for people with low vision", "language": "Flutter / YOLOv8 / TensorFlow Lite"},
+    {"name": "Houmti", "description": "From a photo of waste to a verified cleanup", "language": "Python / Computer vision / WhatsApp", "label": "BEGAN AS A TEAM PROJECT"},
+    {"name": "Unhash", "description": "The blockchain in plain words", "language": "TypeScript / React / PostgreSQL", "label": "BEGAN AS A TEAM PROJECT"},
+]
 
 
 def glyph(char):
@@ -107,11 +91,11 @@ def card_svg(repo, index):
     description = (repo.get("description") or "").strip()
     language = (repo.get("language") or "").strip()
     limit = CARD_WIDTH - 2 * 16
-    content = (f'<rect x=".5" y=".5" width="{CARD_WIDTH-1}" height="{CARD_HEIGHT-1}" fill="#101f35" stroke="{LINE}"/>'
-               f'<rect x="1" y="1" width="{CARD_WIDTH-2}" height="33" fill="#172d49"/>'
-               f'<path d="M1 34H{CARD_WIDTH-1}" stroke="{LINE}"/>'
-               '<rect x="15" y="13" width="7" height="7" fill="#70b7ff"/>')
-    content += pixel_text(f"PROJECT / {index:02d}", 31, 23, 8, MUTED)
+    content = (f'<rect x=".5" y=".5" width="{CARD_WIDTH-1}" height="{CARD_HEIGHT-1}" fill="{PAPER}" stroke="{EDGE}"/>'
+               f'<rect x="1" y="1" width="{CARD_WIDTH-2}" height="33" fill="{TITLES[(index - 1) % len(TITLES)]}"/>'
+               f'<path d="M1 34H{CARD_WIDTH-1}" stroke="{EDGE}"/>'
+               f'<rect x="15" y="13" width="7" height="7" fill="{EDGE}"/>')
+    content += pixel_text(repo.get("label") or f"PROJECT / {index:02d}", 31, 23, 8, TEXT)
     display, size = fitted_title(name, limit)
     for row, line in enumerate(wrap(display, size, limit, TITLE_LINES)):
         content += pixel_text(line, 16, 63 + row * 24, size, TEXT)
@@ -122,9 +106,9 @@ def card_svg(repo, index):
         language_size = 8.5
         while language_size > 6 and text_width(language, language_size) > limit - 8:
             language_size -= 0.5
-        content += (f'<rect x="15" y="160" width="255" height="26" fill="#172d49" stroke="#304963"/>'
-                    f'<path d="M15 160V186" stroke="{BLUE}" stroke-width="2"/>')
-        content += pixel_text(language, 24, 181, language_size, BLUE)
+        content += (f'<rect x="15" y="160" width="255" height="26" fill="#dbe7fb" stroke="#b5cbf0"/>'
+                    f'<path d="M15 160V186" stroke="#6a9ce3" stroke-width="2"/>')
+        content += pixel_text(language, 24, 181, language_size, TEXT)
     title = escape(name)
     summary = " ".join(part for part in (description, language) if part)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{CARD_WIDTH}" height="{CARD_HEIGHT}" '
@@ -161,21 +145,19 @@ def remove_stale_cards(directory, keep):
 def render_projects(projects):
     cards = []
     for repo in projects:
-        name = escape(repo["name"])
-        url = "https://github.com/imanewkm/" + quote(repo["name"], safe="")
         summary = " ".join(part for part in (repo.get("description") or "", repo.get("language") or "") if part)
         alt = escape(f"{repo['name']}: {summary}" if summary else repo["name"])
-        cards.append(f'<a href="{url}"><img src="{CARD_DIR}/{slug_for(repo["name"])}.svg" '
-                     f'width="{DISPLAY_WIDTH}" alt="{alt}"></a>')
-    return '<p align="center">' + " ".join(cards) + "</p>" if cards else "<p>No recent public projects to display.</p>"
+        card = f'<img src="{CARD_DIR}/{slug_for(repo["name"])}.svg" width="{DISPLAY_WIDTH}" alt="{alt}">'
+        cards.append(f'<a href="{escape(repo["url"])}">{card}</a>' if repo.get("url") else card)
+    return '<p align="center">' + " ".join(cards) + "</p>" if cards else ""
 
 
 def main():
     target = ROOT / "README.md"
     readme = target.read_text(encoding="utf-8")
     if readme.count(START) != 1 or readme.count(END) != 1:
-        raise ValueError("Expected one recent-projects block")
-    projects = fetch_projects()
+        raise ValueError("Expected one projects block")
+    projects = PROJECTS
     cards = write_cards(projects, ROOT / CARD_DIR)
     before, rest = readme.split(START)
     _, after = rest.split(END)

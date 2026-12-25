@@ -1,36 +1,38 @@
 <p align="center">
-  <img src="assets/workstation.svg" width="740" alt="Blue pixel workstation: a retro computer with a terminal and AI data nodes, books, coffee and a plant.">
-  <img src="assets/identity.svg" width="100%" alt="Imane Wakrim — AI engineering, web and mobile.">
+  <a href="https://portfolio.imanewkm02.workers.dev/"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/workstation-dark.svg">
+    <img src="assets/workstation.svg" width="740" alt="Open my portfolio. Imane's desk in pastel pixels: a computer showing a sky with a hot-air balloon, with yarn, books, a cup, a Rubik's Cube and a blue cat.">
+  </picture></a>
+  <img src="assets/identity.svg" width="100%" alt="Imane Wakrim, AI and software engineer.">
 </p>
 
-<p align="center">I build practical AI tools, web apps, and mobile experiences.</p>
+<p align="center">I build products and the communities around them.</p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/imane-wakrim-8b79a6247/"><img src="assets/social-linkedin.svg" width="150" height="46" alt="LinkedIn — Imane Wakrim"></a>
+  <a href="https://www.linkedin.com/in/imane-wakrim"><img src="assets/social-linkedin.svg" width="150" height="46" alt="LinkedIn — Imane Wakrim"></a>
   <a href="https://www.instagram.com/imanewkm/"><img src="assets/social-instagram.svg" width="150" height="46" alt="Instagram — imanewkm"></a>
+  <a href="mailto:imanewkm02@gmail.com"><img src="assets/social-email.svg" width="150" height="46" alt="Email Imane"></a>
 </p>
 
 <img src="assets/heading-toolkit.svg" width="100%" alt="Toolkit">
 
-<img src="https://skillicons.dev/icons?i=python,js,react,nodejs,flutter,c,git,figma&amp;theme=dark" width="368" alt="Python, JavaScript, React, Node.js, Flutter, C, Git and Figma">
+<img src="https://skillicons.dev/icons?i=python,ts,js,react,flutter,tensorflow,sklearn,docker,postgres,git&amp;theme=dark" width="460" alt="Python, TypeScript, JavaScript, React, Flutter, TensorFlow, scikit-learn, Docker, PostgreSQL and Git">
 
 <img src="assets/heading-projects.svg" width="100%" alt="Projects">
 
-<!-- RECENT-PROJECTS:START -->
+<!-- PROJECTS:START -->
 
-<p align="center"><a href="https://github.com/imanewkm/cloud-devops-lab"><img src="assets/projects/cloud-devops-lab.svg" width="265" alt="cloud-devops-lab: Ten Cloud &amp; DevOps labs on an 8 GB laptop: Proxmox boot recovery, OpenFlow experiments, Windows Server, Docker and Git. Includes scripts and measured results. Python"></a> <a href="https://github.com/imanewkm/alx-project-nexus"><img src="assets/projects/alx-project-nexus.svg" width="265" alt="alx-project-nexus: SocialCrafters is a mobile community prototype for artists and workshop instructors with a React Native client and a Django GraphQL API. TypeScript"></a> <a href="https://github.com/imanewkm/Snake-Pygame"><img src="assets/projects/snake-pygame.svg" width="265" alt="Snake-Pygame: A desktop version of Snake built in Python with Pygame. Python"></a></p>
+<p align="center"><img src="assets/projects/khutwa.svg" width="265" alt="Khutwa: A phone that says what is ahead, for people with low vision Flutter / YOLOv8 / TensorFlow Lite"> <img src="assets/projects/houmti.svg" width="265" alt="Houmti: From a photo of waste to a verified cleanup Python / Computer vision / WhatsApp"> <img src="assets/projects/unhash.svg" width="265" alt="Unhash: The blockchain in plain words TypeScript / React / PostgreSQL"></p>
 
-<!-- RECENT-PROJECTS:END -->
+<!-- PROJECTS:END -->
+
+<p align="center"><sub>The code is private for now. I am happy to walk you through it.</sub></p>
 
 <img src="assets/heading-activity.svg" width="100%" alt="A little play">
 
-<img src="assets/contribution-snake.svg" width="100%" alt="Animated snake eating squares from Imane's GitHub contribution calendar.">
-
-<img src="assets/heading-stats.svg" width="100%" alt="GitHub Stats">
-
-<p align="center">
-  <a href="https://github.com/imanewkm?tab=overview"><img src="assets/github-stats.svg" width="400" alt="GitHub Stats: stars, commits in the last year, pull requests, issues and repositories contributed to. Last successful update appears on the card."></a>
-  <a href="https://github.com/imanewkm?tab=repositories"><img src="assets/top-languages.svg" width="400" alt="Top Languages: public repository code share, not proficiency. Last successful update appears on the card."></a>
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/contribution-snake-dark.svg">
+  <img src="assets/contribution-snake.svg" width="100%" alt="Animated snake eating squares from Imane's GitHub contribution calendar.">
+</picture>
 
 <img src="assets/footer.svg" width="100%" alt="Thanks for stopping by.">
