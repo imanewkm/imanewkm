@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://portfolio.imanewkm02.workers.dev/"><picture>
+  <a href="https://imanewakrim.pages.dev/"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/workstation-dark.svg">
     <img src="assets/workstation.svg" width="740" alt="Open my portfolio. Imane's desk in pastel pixels: a computer showing a sky with a hot-air balloon, with yarn, books, a cup, a Rubik's Cube and a blue cat.">
   </picture></a>
