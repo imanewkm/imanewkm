@@ -29,9 +29,9 @@ DESCRIPTION_LINES = 2
 
 
 PROJECTS = [
-    {"name": "Khutwa", "description": "A phone that says what is ahead, for people with low vision", "language": "Flutter / YOLOv8 / TensorFlow Lite"},
-    {"name": "Houmti", "description": "From a photo of waste to a verified cleanup", "language": "Python / Computer vision / WhatsApp", "label": "BEGAN AS A TEAM PROJECT"},
-    {"name": "Unhash", "description": "The blockchain in plain words", "language": "TypeScript / React / PostgreSQL", "label": "BEGAN AS A TEAM PROJECT"},
+    {"name": "Khutwa", "url": "https://github.com/imanewkm/Khutwa", "description": "A phone that says what is ahead, for people with low vision", "language": "Flutter / YOLOv8 / TensorFlow Lite"},
+    {"name": "Houmti", "url": "https://github.com/imanewkm/Houmti", "description": "From a photo of waste to a verified cleanup", "language": "Python / Computer vision / WhatsApp", "label": "BEGAN AS A TEAM PROJECT"},
+    {"name": "Unhash", "url": "https://github.com/imanewkm/Unhash", "description": "The blockchain in plain words", "language": "TypeScript / React / PostgreSQL", "label": "BEGAN AS A TEAM PROJECT"},
 ]
 
 

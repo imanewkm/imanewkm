@@ -22,11 +22,9 @@
 
 <!-- PROJECTS:START -->
 
-<p align="center"><img src="assets/projects/khutwa.svg" width="265" alt="Khutwa: A phone that says what is ahead, for people with low vision Flutter / YOLOv8 / TensorFlow Lite"> <img src="assets/projects/houmti.svg" width="265" alt="Houmti: From a photo of waste to a verified cleanup Python / Computer vision / WhatsApp"> <img src="assets/projects/unhash.svg" width="265" alt="Unhash: The blockchain in plain words TypeScript / React / PostgreSQL"></p>
+<p align="center"><a href="https://github.com/imanewkm/Khutwa"><img src="assets/projects/khutwa.svg" width="265" alt="Khutwa: A phone that says what is ahead, for people with low vision Flutter / YOLOv8 / TensorFlow Lite"></a> <a href="https://github.com/imanewkm/Houmti"><img src="assets/projects/houmti.svg" width="265" alt="Houmti: From a photo of waste to a verified cleanup Python / Computer vision / WhatsApp"></a> <a href="https://github.com/imanewkm/Unhash"><img src="assets/projects/unhash.svg" width="265" alt="Unhash: The blockchain in plain words TypeScript / React / PostgreSQL"></a></p>
 
 <!-- PROJECTS:END -->
-
-<p align="center"><sub>The code is private for now. I am happy to walk you through it.</sub></p>
 
 <img src="assets/heading-activity.svg" width="100%" alt="A little play">
 
